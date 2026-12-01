@@ -11,7 +11,7 @@
 
 # ── base: Node + the pnpm version pinned in package.json#packageManager (via corepack) ──────────
 # The tag is written out (no ARG) so Dependabot can bump the tag and digest together.
-FROM node:24.22.1-trixie-slim@sha256:43b9ba1142b8dcf33fa8f922ca1be85714adc444e0586c7cf7726daaeabc1bea AS base
+FROM node:24.22.3-trixie-slim@sha256:4d00acb4bcc42c454c4eb801526f7ad7f772ea3bd4fd168c5cc2e384abcbb9d4 AS base
 ENV CI=true \
     COREPACK_ENABLE_DOWNLOAD_PROMPT=0 \
     PNPM_STORE=/pnpm/store
@@ -51,7 +51,7 @@ RUN pnpm --filter switchyard-gateway deploy --prod --offline --store-dir "$PNPM_
       if (new Tiktoken(r).encode('hello world').length !== 2) process.exit(1)"
 
 # ── runtime: distroless Node 24 (no shell, no package manager), non-root ──────────────────────
-FROM gcr.io/distroless/nodejs24-debian13:nonroot@sha256:cb606325b7ec4af55462cb0b424a53b452a5b4a894ffe841fcf1048d216fb9f8 AS runtime
+FROM gcr.io/distroless/nodejs24-debian13:nonroot@sha256:675c532423b908f9e56f9d60a4e62309b63cd2a3175acb90a46b96f7ee68e121 AS runtime
 ARG VERSION=0.1.0
 ARG REVISION=unknown
 ARG CREATED=1970-01-01T00:00:00Z
